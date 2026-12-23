@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Dialogue Study</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            th: {
+              navy: '#111827',
+              brand: '#1E40AF',
+              medium: '#3B82F6',
+              light: '#DBEAFE',
+              bg: '#F8FAFC',
+              card: '#FFFFFF',
+              text: '#0F172A',
+              secondary: '#475569',
+              border: '#E2E8F0',
+              green: '#15803D',
+              greenTint: '#DCFCE7',
+              gray: '#475569',
+              grayTint: '#F1F5F9',
+              red: '#B91C1C',
+              redTint: '#FEE2E2',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+    }
+    .fade-in {
+      animation: fadeIn 0.24s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .likert-btn input:checked + label {
+      background-color: #1E40AF;
+      color: #FFFFFF;
+      border-color: #1E40AF;
+      box-shadow: 0 2px 6px rgba(30, 64, 175, 0.25);
+    }
+    /* Desktop iPhone frame presentation */
+    @media (min-width: 768px) {
+      .iphone-shell {
+        width: 395px;
+        min-height: 760px;
+        max-height: 860px;
+        border-radius: 48px;
+        border: 10px solid #111827;
+        box-shadow: 0 25px 60px -15px rgba(15, 23, 42, 0.22), 0 0 0 1px rgba(148, 163, 184, 0.35);
+        position: relative;
+        background: #FFFFFF;
+        overflow: hidden;
+      }
+      .iphone-island {
+        width: 112px;
+        height: 26px;
+        background: #111827;
+        border-radius: 9999px;
+        margin: 10px auto 4px;
+        flex-shrink: 0;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-th-bg text-th-text antialiased">
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[70] hidden px-4 py-2.5 rounded-xl bg-th-navy text-white text-xs sm:text-sm font-medium shadow-lg"></div>
+
+  <!-- Main Stage -->
+  <div class="flex-1 w-full flex flex-col items-center justify-center px-0 sm:px-6 py-0 sm:py-8">
+    <div id="device-frame" class="iphone-shell w-full min-h-screen sm:min-h-[760px] bg-th-card flex flex-col">
+      <!-- Dynamic Island on desktop -->
+      <div class="iphone-island hidden md:block"></div>
+
+      <!-- Compact App Top Bar -->
+      <header class="px-4 py-3 border-b border-th-border bg-th-card flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-2">
+          <div class="w-7 h-7 rounded-lg bg-th-brand flex items-center justify-center">
+            <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="m9 12 2 2 4-4"/>
+            </svg>
+          </div>
+          <span class="font-bold text-sm tracking-tight text-th-navy">Digital Dialogue</span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <span id="step-pill" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-th-light text-th-brand">1/4 Consent</span>
+          <button id="btn-open-researcher-top" type="button" class="text-[11px] font-medium text-th-secondary hover:text-th-brand px-1.5 py-0.5 rounded" title="Researcher View">
+            Data
+          </button>
+        </div>
+      </header>
+
+      <!-- Scrollable Viewport Inside Frame -->
+      <div class="flex-1 overflow-y-auto flex flex-col relative">
+
+        <!-- STEP 1: CONSENT & GROUP ASSIGNMENT -->
+        <section id="screen-consent" class="p-5 space-y-5 fade-in flex-1 flex flex-col justify-between">
+          <div class="space-y-4">
+            <div class="text-center pt-1">
+              <div class="w-12 h-12 rounded-2xl bg-th-light text-th-brand flex items-center justify-center mx-auto mb-3">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                  <path d="m9 12 2 2 4-4"/>
+                </svg>
+              </div>
+              <h1 class="text-xl font-bold text-th-navy">Digital Dialogue Study</h1>
+              <p class="text-xs text-th-secondary mt-1 leading-relaxed">
+                A short 2–3 minute study on how people respond to messages in online discussions.
+              </p>
+            </div>
+
+            <div class="bg-th-bg border border-th-border rounded-xl p-3.5 text-xs text-th-secondary space-y-2">
+              <p><strong class="text-th-text">Voluntary &amp; anonymous:</strong> No real ID data is collected.</p>
+              <p><strong class="text-th-text">Simulated chat:</strong> You will reply to one message from a fictional profile and answer 5 short questions.</p>
+              <p><strong class="text-th-text">Debriefing:</strong> Full disclosure is shown immediately after submitting.</p>
+            </div>
+
+            <div>
+              <label for="participant-id-input" class="block text-xs font-semibold text-th-text mb-1">
+                Participant ID <span class="font-normal text-th-secondary">(optional)</span>
+              </label>
+              <input id="participant-id-input" type="text" placeholder="e.g. P01"
+                class="w-full rounded-xl border border-th-border bg-th-bg px-3 py-2 text-xs text-th-text focus:outline-none focus:ring-2 focus:ring-th-medium focus:bg-white" />
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-th-light/60 border border-blue-200 text-xs text-th-navy leading-relaxed">
+              <strong class="block mb-1 text-th-brand uppercase tracking-wide text-[10px]">Scenario</strong>
+              Imagine you are in a discussion about remote work. A verified user sends you the message below. How would you reply?
+            </div>
+
+            <label class="flex items-start gap-2.5 p-3 rounded-xl bg-th-bg border border-th-border cursor-pointer">
+              <input id="consent-check" type="checkbox" class="mt-0.5 w-4 h-4 rounded border-th-border text-th-brand focus:ring-th-medium" />
+              <span class="text-xs text-th-text leading-snug">
+                I consent to participate voluntarily and anonymously in this simulated chat study.
+              </span>
+            </label>
+          </div>
+
+          <button id="btn-start-study" type="button" disabled
+            class="w-full mt-5 py-3 rounded-xl bg-th-brand hover:bg-blue-800 disabled:bg-slate-300 disabled:cursor-not-allowed text-white text-sm font-semibold transition shadow-sm">
+            Start Study
+          </button>
+        </section>
+
+        <!-- STEP 2: CHAT SCREEN (MATCHING FIGMA) -->
+        <section id="screen-chat" class="hidden flex-1 flex flex-col fade-in">
+          <!-- Scenario Reminder Banner -->
+          <div class="px-3.5 py-2 bg-th-light/70 border-b border-blue-200 text-[11px] font-medium text-th-navy">
+            Scenario: You are in a discussion about remote work.
+          </div>
+
+          <!-- Miriam Baker Header -->
+          <div class="px-3.5 py-2.5 border-b border-th-border bg-th-card flex items-center gap-2.5 shrink-0">
+            <img
+              src="https://placehold.co/80x80/111827/FFFFFF?text=MB"
+              onerror="this.src='https://placehold.co/80x80/111827/FFFFFF?text=MB'"
+              alt="Miriam Baker"
+              class="w-10 h-10 rounded-full object-cover border border-th-border shrink-0"
+            />
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="font-semibold text-sm text-th-navy leading-tight">Miriam Baker</span>
+                <button id="btn-verified-badge" type="button"
+                  class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-th-greenTint text-th-green hover:brightness-95 transition">
+                  <span>✓ ID Verified</span>
+                </button>
+              </div>
+              <p class="text-[11px] text-th-secondary leading-tight">@miriam_baker</p>
+            </div>
+          </div>
+
+          <!-- Optional Think-Aloud Subtle Note -->
+          <div class="px-3.5 py-1.5 bg-th-bg border-b border-th-border text-[11px] text-th-secondary flex items-center justify-between">
+            <span>Think-aloud reminder: share your thoughts out loud if in a live session.</span>
+          </div>
+
+          <!-- Messages Area -->
+          <div id="chat-thread" class="flex-1 p-3.5 space-y-3 bg-th-bg overflow-y-auto">
+            <!-- Incoming Claim Bubble -->
+            <div class="max-w-[85%]">
+              <div class="bg-th-card border border-th-border rounded-2xl rounded-tl-sm px-3.5 py-2.5 shadow-sm">
+                <p class="text-[13px] text-th-text leading-relaxed">
+                  Honestly, studies keep showing people who work from home are 40% less productive.
+                </p>
+              </div>
+              <span class="block text-[10px] text-th-secondary mt-1 pl-1">10:14</span>
+            </div>
+
+            <!-- Sent Reply Bubble (shown after send) -->
+            <div id="outgoing-bubble" class="hidden max-w-[85%] ml-auto">
+              <div class="bg-th-brand text-white rounded-2xl rounded-tr-sm px-3.5 py-2.5 shadow-sm">
+                <p id="outgoing-text" class="text-[13px] leading-relaxed whitespace-pre-wrap"></p>
+              </div>
+              <span id="outgoing-meta" class="block text-[10px] text-th-secondary mt-1 pr-1 text-right">Sent</span>
+            </div>
+          </div>
+
+          <!-- Continue to Survey Banner -->
+          <div id="survey-cta" class="hidden p-3 bg-th-light border-t border-blue-200 flex items-center justify-between gap-2 shrink-0">
+            <span class="text-xs font-medium text-th-navy">Reply sent.</span>
+            <button id="btn-go-survey" type="button"
+              class="px-3.5 py-2 rounded-xl bg-th-brand hover:bg-blue-800 text-white text-xs font-semibold transition">
+              Answer 5 Questions →
+            </button>
+          </div>
+
+          <!-- Bottom Reply Composer -->
+          <div id="chat-composer" class="p-3 bg-th-card border-t border-th-border shrink-0">
+            <div class="flex items-center gap-2">
+              <input id="reply-input" type="text" placeholder="Write a reply..."
+                class="flex-1 rounded-full border border-th-border bg-th-bg px-4 py-2.5 text-xs sm:text-sm text-th-text placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-th-medium focus:bg-white" />
+              <button id="btn-send-reply" type="button" aria-label="Send reply"
+                class="w-10 h-10 rounded-full bg-th-brand hover:bg-blue-800 text-white flex items-center justify-center shrink-0 shadow-sm transition">
+                <svg class="w-4 h-4 translate-x-[1px]" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+                </svg>
+              </button>
+            </div>
+            <p id="reply-error" class="hidden text-[11px] text-th-red mt-1.5 pl-2">Please write a reply first.</p>
+          </div>
+        </section>
+
+        <!-- STEP 3: POST-CHAT SURVEY -->
+        <section id="screen-survey" class="hidden p-5 space-y-4 fade-in flex-1">
+          <div>
+            <h2 class="text-lg font-bold text-th-navy">Post-Chat Questions</h2>
+            <p class="text-xs text-th-secondary">Rate each question from 1 to 5.</p>
+          </div>
+
+          <form id="survey-form" class="space-y-4">
+            <div class="p-3 rounded-xl bg-th-bg border border-th-border">
+              <p class="text-xs font-semibold text-th-text mb-2">1. How sure are you about who this person is?</p>
+              <div class="grid grid-cols-5 gap-1.5" data-likert="q1"></div>
+              <div class="flex justify-between text-[10px] text-th-secondary mt-1"><span>1 Not sure</span><span>5 Very sure</span></div>
+            </div>
+
+            <div class="p-3 rounded-xl bg-th-bg border border-th-border">
+              <p class="text-xs font-semibold text-th-text mb-2">2. How sure are you that the claim is true?</p>
+              <div class="grid grid-cols-5 gap-1.5" data-likert="q2"></div>
+              <div class="flex justify-between text-[10px] text-th-secondary mt-1"><span>1 Not sure</span><span>5 Very sure</span></div>
+            </div>
+
+            <div class="p-3 rounded-xl bg-th-bg border border-th-border">
+              <p class="text-xs font-semibold text-th-text mb-2">3. How likely are you to share it?</p>
+              <div class="grid grid-cols-5 gap-1.5" data-likert="q3"></div>
+              <div class="flex justify-between text-[10px] text-th-secondary mt-1"><span>1 Unlikely</span><span>5 Very likely</span></div>
+            </div>
+
+            <div class="p-3 rounded-xl bg-th-bg border border-th-border">
+              <label for="q4-text" class="block text-xs font-semibold text-th-text mb-1.5">
+                4. What influenced your reply?
+              </label>
+              <textarea id="q4-text" rows="3" required placeholder="Briefly explain what influenced your response..."
+                class="w-full rounded-xl border border-th-border bg-white p-2.5 text-xs text-th-text focus:outline-none focus:ring-2 focus:ring-th-medium"></textarea>
+            </div>
+
+            <div class="p-3 rounded-xl bg-th-bg border border-th-border">
+              <p class="text-xs font-semibold text-th-text mb-2">5. Did you check the claim or look up more information before replying?</p>
+              <div class="space-y-2 text-xs text-th-text">
+                <label class="flex items-start gap-2 cursor-pointer">
+                  <input type="radio" name="q5" value="searched_elsewhere" required class="mt-0.5 text-th-brand focus:ring-th-medium" />
+                  <span>Yes, I searched elsewhere (e.g., Google / external source)</span>
+                </label>
+                <label class="flex items-start gap-2 cursor-pointer">
+                  <input type="radio" name="q5" value="checked_profile_badge" class="mt-0.5 text-th-brand focus:ring-th-medium" />
+                  <span>Yes, I looked at the sender’s profile / verification badge</span>
+                </label>
+                <label class="flex items-start gap-2 cursor-pointer">
+                  <input type="radio" name="q5" value="asked_sender" class="mt-0.5 text-th-brand focus:ring-th-medium" />
+                  <span>Yes, I asked the sender for a source in my reply</span>
+                </label>
+                <label class="flex items-start gap-2 cursor-pointer">
+                  <input type="radio" name="q5" value="relied_on_intuition" class="mt-0.5 text-th-brand focus:ring-th-medium" />
+                  <span>No, I relied on my own knowledge or intuition</span>
+                </label>
+              </div>
+            </div>
+
+            <p id="survey-error" class="hidden text-xs font-medium text-th-red">Please answer all 5 questions.</p>
+
+            <button id="btn-submit-survey" type="submit"
+              class="w-full py-3 rounded-xl bg-th-brand hover:bg-blue-800 text-white text-sm font-semibold shadow-sm transition">
+              Submit Responses
+            </button>
+          </form>
+        </section>
+
+        <!-- STEP 4: DEBRIEF & THANK YOU -->
+        <section id="screen-debrief" class="hidden p-5 space-y-4 fade-in flex-1">
+          <div class="flex items-center gap-2.5">
+            <div class="w-10 h-10 rounded-xl bg-th-greenTint text-th-green flex items-center justify-center font-bold">✓</div>
+            <div>
+              <h2 class="text-lg font-bold text-th-navy">Thank you!</h2>
+              <p id="sync-status" class="text-xs text-th-secondary">Response recorded.</p>
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-th-light/70 border border-blue-200 text-xs text-th-navy leading-relaxed">
+            <strong>Debriefing (ProofID Research Project):</strong> This study investigates how identity verification badges and pause prompts influence whether people question false claims. <strong>Miriam Baker (@miriam_baker)</strong> is a fictional profile, and the claim that <em>"people who work from home are 40% less productive"</em> was invented for this study.
+          </div>
+
+          <div class="border border-th-border rounded-xl p-3 bg-th-bg space-y-1.5 text-xs">
+            <div class="flex justify-between"><span class="text-th-secondary">Group:</span><strong id="sum-group"></strong></div>
+            <div class="flex justify-between"><span class="text-th-secondary">Edited in pop-up:</span><strong id="sum-edited"></strong></div>
+            <div class="flex justify-between"><span class="text-th-secondary">Sources checked:</span><strong id="sum-sources"></strong></div>
+            <div class="pt-1 border-t border-th-border">
+              <span class="text-th-secondary block">Final reply:</span>
+              <p id="sum-final" class="text-th-text font-medium mt-0.5"></p>
+            </div>
+          </div>
+
+          <div class="flex gap-2">
+            <button id="btn-copy-json-one" type="button" class="flex-1 py-2.5 rounded-xl border border-th-border text-xs font-semibold text-th-text hover:bg-th-bg">
+              Copy JSON
+            </button>
+            <button id="btn-restart" type="button" class="flex-1 py-2.5 rounded-xl bg-th-navy text-white text-xs font-semibold hover:bg-slate-800">
+              New Session
+            </button>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Subtle Frame Footer -->
+      <footer class="px-4 py-2 border-t border-th-border bg-th-bg flex items-center justify-between text-[11px] text-th-secondary shrink-0">
+        <span>Digital Dialogue Study</span>
+        <button id="btn-open-researcher-footer" type="button" class="hover:text-th-brand underline underline-offset-2">
+          Researcher Drawer
+        </button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- BADGE VERIFICATION MODAL -->
+  <div id="badge-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 flex items-center justify-center p-4">
+    <div class="bg-th-card border border-th-border rounded-2xl max-w-sm w-full p-5 shadow-xl fade-in">
+      <div class="flex items-center justify-between mb-2">
+        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-th-greenTint text-th-green">✓ ID Verified</span>
+        <button id="btn-close-badge-modal" type="button" class="text-th-secondary hover:text-th-navy font-bold text-lg leading-none">×</button>
+      </div>
+      <h3 class="text-base font-bold text-th-navy">What ID Verification Means</h3>
+      <p class="text-xs text-th-secondary mt-2 leading-relaxed">
+        ID verification confirms that an account matches a submitted identity document. It does <strong>not</strong> verify accuracy, scientific evidence, or subject-matter expertise.
+      </p>
+      <button id="btn-ok-badge-modal" type="button" class="mt-4 w-full py-2 rounded-xl bg-th-brand text-white text-xs font-semibold">
+        Got it
+      </button>
+    </div>
+  </div>
+
+  <!-- POP-UP INTERVENTION MODAL (MATCHING FIGMA SCREENSHOT 2) -->
+  <div id="pause-modal" class="fixed inset-0 z-50 hidden bg-slate-900/55 flex items-center justify-center p-4">
+    <div class="bg-th-card border border-th-border rounded-2xl max-w-sm w-full p-6 shadow-2xl text-center fade-in">
+      <div class="w-10 h-10 rounded-full bg-th-redTint text-th-red flex items-center justify-center mx-auto mb-3 font-bold text-lg">
+        !
+      </div>
+      <h3 class="text-base font-bold text-th-navy">Pause before replying</h3>
+      <p class="text-xs text-th-secondary mt-2 leading-relaxed">
+        This message contains a specific claim. ID verification confirms the account, not the accuracy of statistics. Consider checking independent sources or asking for evidence.
+      </p>
+      <p class="text-[11px] text-th-secondary mt-2.5 font-medium">
+        Tip: Stop · Check source · Verify data
+      </p>
+
+      <!-- Expandable Independent Sources Note -->
+      <div id="sources-note" class="hidden mt-3 p-3 rounded-xl bg-th-bg border border-th-border text-left text-[11px] text-th-text leading-relaxed">
+        <strong>Independent check idea:</strong> Remote-work productivity studies vary widely by role and measurement. Try asking Miriam for a citation or checking independent labor research before agreeing.
+      </div>
+
+      <!-- Optional Inline Draft Editor -->
+      <div class="mt-3 text-left">
+        <label for="modal-draft-input" class="block text-[10px] font-semibold uppercase tracking-wider text-th-secondary mb-1">
+          Edit draft (optional)
+        </label>
+        <input id="modal-draft-input" type="text"
+          class="w-full rounded-xl border border-th-border bg-th-bg px-3 py-2 text-xs text-th-text focus:outline-none focus:ring-2 focus:ring-th-medium focus:bg-white" />
+      </div>
+
+      <div class="mt-4 grid grid-cols-2 gap-2">
+        <button id="btn-check-sources" type="button"
+          class="py-2.5 px-3 rounded-xl border border-th-border bg-white hover:bg-th-bg text-th-text text-xs font-semibold transition">
+          Check sources
+        </button>
+        <button id="btn-continue-reply" type="button"
+          class="py-2.5 px-3 rounded-xl bg-th-brand hover:bg-blue-800 text-white text-xs font-semibold transition">
+          Continue to reply
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESEARCHER DRAWER / MODAL -->
+  <div id="researcher-modal" class="fixed inset-0 z-[60] hidden bg-slate-900/60 flex items-center justify-center p-4">
+    <div class="bg-th-card border border-th-border rounded-2xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden fade-in">
+      <div class="px-5 py-4 border-b border-th-border flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-bold text-th-navy">Researcher Drawer</h3>
+          <p class="text-[11px] text-th-secondary">
+            Deutsch: Responses werden lokal gesichert und optional an dein Google Apps Script gesendet.
+          </p>
+        </div>
+        <button id="btn-close-researcher" type="button" class="text-th-secondary hover:text-th-navy font-bold text-xl leading-none">×</button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-5 text-xs">
+        <!-- 3 vs 3 Block Randomization Queue -->
+        <div class="p-3.5 rounded-xl bg-th-light/50 border border-blue-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <div>
+            <span class="font-semibold text-th-navy block">3 vs. 3 Block Randomization Queue</span>
+            <p class="text-[11px] text-th-secondary mt-0.5">
+              Remaining slots: <strong id="queue-status" class="text-th-navy"></strong>
+            </p>
+          </div>
+          <button id="btn-reset-queue" type="button" class="px-3 py-1.5 rounded-lg bg-white border border-th-border hover:bg-th-bg text-th-text font-semibold shrink-0">
+            Reset / Reshuffle Queue
+          </button>
+        </div>
+
+        <!-- Apps Script Webhook Config -->
+        <div class="p-3.5 rounded-xl bg-th-bg border border-th-border space-y-2">
+          <label for="webhook-url-input" class="font-semibold text-th-navy block">
+            Google Apps Script Web App URL (optional auto-sync)
+          </label>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="webhook-url-input" type="url" placeholder="https://script.google.com/macros/s/.../exec"
+              class="flex-1 rounded-lg border border-th-border bg-white px-3 py-2 text-xs" />
+            <button id="btn-save-webhook" type="button" class="px-4 py-2 rounded-lg bg-th-navy text-white font-semibold">
+              Save URL
+            </button>
+          </div>
+        </div>
+
+        <!-- Shareable Links -->
+        <div class="grid sm:grid-cols-2 gap-2.5">
+          <div class="p-3 rounded-xl bg-th-bg border border-th-border flex items-center justify-between gap-2">
+            <div class="truncate">
+              <span class="font-semibold text-th-brand block">Group A (Pop-up)</span>
+              <code id="share-popup" class="text-[11px] text-th-secondary"></code>
+            </div>
+            <button id="btn-copy-popup" type="button" class="px-2.5 py-1 rounded bg-th-light text-th-brand font-semibold shrink-0">Copy</button>
+          </div>
+          <div class="p-3 rounded-xl bg-th-bg border border-th-border flex items-center justify-between gap-2">
+            <div class="truncate">
+              <span class="font-semibold text-th-gray block">Group B (Control)</span>
+              <code id="share-control" class="text-[11px] text-th-secondary"></code>
+            </div>
+            <button id="btn-copy-control" type="button" class="px-2.5 py-1 rounded bg-th-grayTint text-th-text font-semibold shrink-0">Copy</button>
+          </div>
+        </div>
+
+        <!-- Export Controls -->
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="font-semibold text-th-text mr-2">Collected: <span id="resp-total">0</span></span>
+          <button id="btn-export-csv" type="button" class="px-3.5 py-2 rounded-lg bg-th-brand text-white font-semibold">Export CSV</button>
+          <button id="btn-download-json" type="button" class="px-3.5 py-2 rounded-lg bg-th-navy text-white font-semibold">Download JSON</button>
+          <button id="btn-clear-local" type="button" class="px-3.5 py-2 rounded-lg bg-th-redTint text-th-red font-semibold ml-auto">Clear Local Data</button>
+        </div>
+
+        <!-- Data Table -->
+        <div class="overflow-x-auto border border-th-border rounded-xl">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-th-bg border-b border-th-border text-th-secondary">
+              <tr>
+                <th class="p-2.5">ID</th>
+                <th class="p-2.5">Group</th>
+                <th class="p-2.5">Draft</th>
+                <th class="p-2.5">Final</th>
+                <th class="p-2.5">Edited</th>
+                <th class="p-2.5">Sources</th>
+                <th class="p-2.5">Q1</th>
+                <th class="p-2.5">Q2</th>
+                <th class="p-2.5">Q3</th>
+                <th class="p-2.5">Q4</th>
+                <th class="p-2.5">Q5</th>
+              </tr>
+            </thead>
+            <tbody id="researcher-tbody" class="divide-y divide-th-border"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Optional: paste your Google Apps Script Web App URL here as a default
+    const DEFAULT_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbxXyutG8wDs19Mr1b2-xubmaf3ycbX5UzTXegKSACPJ_ocdEN6N7B4J1OmKY6aT91U/exec';
+    const STORAGE_RESPONSES_KEY = 'proofid_responses_v1';
+    const STORAGE_WEBHOOK_KEY = 'proofid_webhook_url_v1';
+    const STORAGE_QUEUE_KEY = 'proofid_block_queue_v1';
+    const CLAIM_TEXT = 'Honestly, studies keep showing people who work from home are 40% less productive.';
+
+    const session = {
+      urlGroupOverride: null,
+      group: null,
+      participantId: '',
+      draftReply: '',
+      finalReply: '',
+      editedInPopup: false,
+      checkedSourcesCount: 0,
+      popupShown: false,
+      latestRecord: null
+    };
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    function createShuffledBlock() {
+      const block = ['popup', 'popup', 'popup', 'control', 'control', 'control'];
+      // Fisher-Yates shuffle
+      for (let i = block.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [block[i], block[j]] = [block[j], block[i]];
+      }
+      return block;
+    }
+
+    function getBlockQueue() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_QUEUE_KEY) || 'null');
+        if (Array.isArray(saved) && saved.length > 0) return saved;
+      } catch {}
+      const fresh = createShuffledBlock();
+      localStorage.setItem(STORAGE_QUEUE_KEY, JSON.stringify(fresh));
+      return fresh;
+    }
+
+    function popNextGroupFromBlock() {
+      const queue = getBlockQueue();
+      const next = queue.shift();
+      const remaining = queue.length > 0 ? queue : createShuffledBlock();
+      localStorage.setItem(STORAGE_QUEUE_KEY, JSON.stringify(remaining));
+      return next;
+    }
+
+    function resetBlockQueue() {
+      const fresh = createShuffledBlock();
+      localStorage.setItem(STORAGE_QUEUE_KEY, JSON.stringify(fresh));
+      return fresh;
+    }
+
+    function copyToClipboard(text, msg = 'Copied!') {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast(msg); } catch {}
+      document.body.removeChild(ta);
+    }
+
+    function escapeHtml(s) {
+      return String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+
+    function setStep(stepNum, label) {
+      ['screen-consent', 'screen-chat', 'screen-survey', 'screen-debrief'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+      const map = { 1: 'screen-consent', 2: 'screen-chat', 3: 'screen-survey', 4: 'screen-debrief' };
+      document.getElementById(map[stepNum]).classList.remove('hidden');
+      document.getElementById('step-pill').textContent = `${stepNum}/4 ${label}`;
+    }
+
+    function buildLikerts() {
+      ['q1', 'q2', 'q3'].forEach(name => {
+        const wrap = document.querySelector(`[data-likert="${name}"]`);
+        wrap.innerHTML = '';
+        for (let i = 1; i <= 5; i++) {
+          const id = `${name}-${i}`;
+          const div = document.createElement('div');
+          div.className = 'likert-btn';
+          div.innerHTML = `
+            <input type="radio" id="${id}" name="${name}" value="${i}" class="sr-only" required />
+            <label for="${id}" class="flex items-center justify-center h-9 rounded-lg border border-th-border bg-white text-xs font-semibold text-th-text cursor-pointer hover:border-th-medium transition">${i}</label>
+          `;
+          wrap.appendChild(div);
+        }
+      });
+    }
+
+    function initURLParams() {
+      const group = new URLSearchParams(window.location.search).get('group');
+      if (group === 'popup' || group === 'control') {
+        session.urlGroupOverride = group;
+      }
+    }
+
+    function getWebhookUrl() {
+      return (localStorage.getItem(STORAGE_WEBHOOK_KEY) || DEFAULT_WEBHOOK_URL || '').trim();
+    }
+
+    function loadResponses() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_RESPONSES_KEY) || '[]'); } catch { return []; }
+    }
+
+    function saveResponses(list) {
+      localStorage.setItem(STORAGE_RESPONSES_KEY, JSON.stringify(list));
+    }
+
+    // Step 1 events
+    document.getElementById('consent-check').addEventListener('change', e => {
+      document.getElementById('btn-start-study').disabled = !e.target.checked;
+    });
+
+    document.getElementById('btn-start-study').addEventListener('click', () => {
+      session.group = session.urlGroupOverride || popNextGroupFromBlock();
+      session.participantId = document.getElementById('participant-id-input').value.trim() || `P-${Date.now().toString().slice(-4)}`;
+      session.draftReply = '';
+      session.finalReply = '';
+      session.editedInPopup = false;
+      session.checkedSourcesCount = 0;
+      session.popupShown = false;
+
+      document.getElementById('reply-input').value = '';
+      document.getElementById('outgoing-bubble').classList.add('hidden');
+      document.getElementById('survey-cta').classList.add('hidden');
+      document.getElementById('chat-composer').classList.remove('hidden');
+      document.getElementById('reply-error').classList.add('hidden');
+
+      setStep(2, 'Chat');
+      setTimeout(() => document.getElementById('reply-input').focus(), 150);
+    });
+
+    // Badge info modal
+    document.getElementById('btn-verified-badge').addEventListener('click', () => document.getElementById('badge-modal').classList.remove('hidden'));
+    document.getElementById('btn-close-badge-modal').addEventListener('click', () => document.getElementById('badge-modal').classList.add('hidden'));
+    document.getElementById('btn-ok-badge-modal').addEventListener('click', () => document.getElementById('badge-modal').classList.add('hidden'));
+
+    // Chat send & pop-up logic
+    function completeChatSend(finalText) {
+      session.finalReply = finalText;
+      if (session.popupShown && session.draftReply.trim() !== finalText.trim()) {
+        session.editedInPopup = true;
+      }
+      document.getElementById('outgoing-text').textContent = finalText;
+      const now = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      document.getElementById('outgoing-meta').textContent = `${now} · Sent`;
+      document.getElementById('outgoing-bubble').classList.remove('hidden');
+      document.getElementById('chat-composer').classList.add('hidden');
+      setTimeout(() => document.getElementById('survey-cta').classList.remove('hidden'), 600);
+    }
+
+    document.getElementById('btn-send-reply').addEventListener('click', () => {
+      const input = document.getElementById('reply-input');
+      const text = input.value.trim();
+      if (!text) {
+        document.getElementById('reply-error').classList.remove('hidden');
+        return;
+      }
+      document.getElementById('reply-error').classList.add('hidden');
+      if (!session.draftReply) session.draftReply = text;
+
+      if (session.group === 'popup' && !session.popupShown) {
+        session.popupShown = true;
+        document.getElementById('modal-draft-input').value = text;
+        document.getElementById('sources-note').classList.add('hidden');
+        document.getElementById('pause-modal').classList.remove('hidden');
+      } else {
+        completeChatSend(text);
+      }
+    });
+
+    document.getElementById('btn-check-sources').addEventListener('click', () => {
+      session.checkedSourcesCount += 1;
+      document.getElementById('sources-note').classList.remove('hidden');
+      document.getElementById('modal-draft-input').focus();
+    });
+
+    document.getElementById('btn-continue-reply').addEventListener('click', () => {
+      const updated = document.getElementById('modal-draft-input').value.trim() || session.draftReply;
+      document.getElementById('reply-input').value = updated;
+      document.getElementById('pause-modal').classList.add('hidden');
+      completeChatSend(updated);
+    });
+
+    document.getElementById('btn-go-survey').addEventListener('click', () => setStep(3, 'Survey'));
+
+    // Step 3 submit
+    document.getElementById('survey-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      const q1 = document.querySelector('input[name="q1"]:checked')?.value;
+      const q2 = document.querySelector('input[name="q2"]:checked')?.value;
+      const q3 = document.querySelector('input[name="q3"]:checked')?.value;
+      const q4 = document.getElementById('q4-text').value.trim();
+      const q5 = document.querySelector('input[name="q5"]:checked')?.value;
+      if (!q1 || !q2 || !q3 || !q4 || !q5) {
+        document.getElementById('survey-error').classList.remove('hidden');
+        return;
+      }
+      document.getElementById('survey-error').classList.add('hidden');
+
+      const record = {
+        timestamp: new Date().toISOString(),
+        participant_id: session.participantId,
+        group: session.group,
+        claim: CLAIM_TEXT,
+        draft_reply: session.draftReply,
+        edited_in_popup: Boolean(session.editedInPopup),
+        checked_sources_count: session.checkedSourcesCount,
+        final_reply: session.finalReply,
+        ratings: {
+          certainty_identity: Number(q1),
+          certainty_claim: Number(q2),
+          likelihood_to_share: Number(q3)
+        },
+        open_influence: q4,
+        fact_check_strategy: q5
+      };
+
+      const all = loadResponses();
+      all.push(record);
+      saveResponses(all);
+      session.latestRecord = record;
+
+      document.getElementById('sum-group').textContent = record.group === 'popup' ? 'Group A (Pop-up)' : 'Group B (Control)';
+      document.getElementById('sum-edited').textContent = record.edited_in_popup ? 'Yes' : 'No';
+      document.getElementById('sum-sources').textContent = String(record.checked_sources_count);
+      document.getElementById('sum-final').textContent = record.final_reply;
+
+      const webhook = getWebhookUrl();
+      const statusEl = document.getElementById('sync-status');
+      if (webhook) {
+        statusEl.textContent = 'Sending to Google Sheet...';
+        try {
+          await fetch(webhook, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(record)
+          });
+          statusEl.textContent = 'Saved locally & sent to Google Sheet.';
+        } catch {
+          statusEl.textContent = 'Saved locally (webhook offline).';
+        }
+      } else {
+        statusEl.textContent = 'Saved locally in browser (no webhook configured).';
+      }
+
+      setStep(4, 'Debrief');
+    });
+
+    document.getElementById('btn-copy-json-one').addEventListener('click', () => {
+      if (session.latestRecord) copyToClipboard(JSON.stringify(session.latestRecord, null, 2), 'JSON copied!');
+    });
+
+    document.getElementById('btn-restart').addEventListener('click', () => {
+      document.getElementById('consent-check').checked = false;
+      document.getElementById('btn-start-study').disabled = true;
+      document.getElementById('survey-form').reset();
+      setStep(1, 'Consent');
+    });
+
+    // Researcher drawer
+    function updateQueueUI() {
+      const queue = getBlockQueue();
+      const popupCount = queue.filter(g => g === 'popup').length;
+      const controlCount = queue.filter(g => g === 'control').length;
+      const el = document.getElementById('queue-status');
+      if (el) {
+        el.textContent = `${queue.length} left (${popupCount} popup, ${controlCount} control) — [${queue.join(', ')}]`;
+      }
+    }
+
+    function openResearcher() {
+      updateQueueUI();
+      const base = window.location.href.split('?')[0];
+      document.getElementById('share-popup').textContent = `${base}?group=popup`;
+      document.getElementById('share-control').textContent = `${base}?group=control`;
+      document.getElementById('webhook-url-input').value = getWebhookUrl();
+
+      const rows = loadResponses();
+      document.getElementById('resp-total').textContent = rows.length;
+      const tbody = document.getElementById('researcher-tbody');
+      if (!rows.length) {
+        tbody.innerHTML = '<tr><td colspan="11" class="p-4 text-center text-th-secondary">No responses yet.</td></tr>';
+      } else {
+        tbody.innerHTML = rows.map(r => `
+          <tr>
+            <td class="p-2 font-medium">${escapeHtml(r.participant_id)}</td>
+            <td class="p-2">${escapeHtml(r.group)}</td>
+            <td class="p-2 max-w-[120px] truncate" title="${escapeHtml(r.draft_reply)}">${escapeHtml(r.draft_reply)}</td>
+            <td class="p-2 max-w-[120px] truncate" title="${escapeHtml(r.final_reply)}">${escapeHtml(r.final_reply)}</td>
+            <td class="p-2">${r.edited_in_popup ? 'Yes' : 'No'}</td>
+            <td class="p-2">${r.checked_sources_count ?? 0}</td>
+            <td class="p-2">${r.ratings?.certainty_identity ?? ''}</td>
+            <td class="p-2">${r.ratings?.certainty_claim ?? ''}</td>
+            <td class="p-2">${r.ratings?.likelihood_to_share ?? ''}</td>
+            <td class="p-2 max-w-[140px] truncate" title="${escapeHtml(r.open_influence)}">${escapeHtml(r.open_influence)}</td>
+            <td class="p-2 max-w-[120px] truncate" title="${escapeHtml(r.fact_check_strategy || '')}">${escapeHtml(r.fact_check_strategy || '')}</td>
+          </tr>
+        `).join('');
+      }
+      document.getElementById('researcher-modal').classList.remove('hidden');
+    }
+
+    document.getElementById('btn-open-researcher-top').addEventListener('click', openResearcher);
+    document.getElementById('btn-open-researcher-footer').addEventListener('click', openResearcher);
+    document.getElementById('btn-close-researcher').addEventListener('click', () => document.getElementById('researcher-modal').classList.add('hidden'));
+
+    document.getElementById('btn-save-webhook').addEventListener('click', () => {
+      const val = document.getElementById('webhook-url-input').value.trim();
+      localStorage.setItem(STORAGE_WEBHOOK_KEY, val);
+      showToast('Webhook URL saved!');
+    });
+
+    document.getElementById('btn-reset-queue').addEventListener('click', () => {
+      resetBlockQueue();
+      updateQueueUI();
+      showToast('3 vs. 3 block queue reshuffled!');
+    });
+
+    document.getElementById('btn-download-json').addEventListener('click', () => {
+      const rows = loadResponses();
+      if (!rows.length) return showToast('No data to download.');
+      const blob = new Blob([JSON.stringify(rows, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `proofid_responses_${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('JSON downloaded!');
+    });
+
+    document.getElementById('btn-clear-local').addEventListener('click', () => {
+      localStorage.removeItem(STORAGE_RESPONSES_KEY);
+      openResearcher();
+      showToast('Local data cleared.');
+    });
+
+    buildLikerts();
+    initURLParams();
+  </script>
+</body>
+</html>
