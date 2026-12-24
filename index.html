@@ -507,6 +507,53 @@
     const STORAGE_WEBHOOK_KEY = 'proofid_webhook_url_v1';
     const STORAGE_QUEUE_KEY = 'proofid_block_queue_v1';
     const CLAIM_TEXT = 'Honestly, studies keep showing people who work from home are 40% less productive.';
+    function requestGroupFromServer(timeoutMs = 3500) {
+  return new Promise((resolve) => {
+    const cached = sessionStorage.getItem('assigned_group_v1');
+    if (cached === 'popup' || cached === 'control') {
+      resolve(cached);
+      return;
+    }
+
+    const cbName = 'assignGroupCb_' + Math.random().toString(36).slice(2);
+    const script = document.createElement('script');
+    let done = false;
+
+    const cleanup = () => {
+      if (script.parentNode) script.parentNode.removeChild(script);
+      delete window[cbName];
+    };
+
+    const timer = setTimeout(() => {
+      if (done) return;
+      done = true;
+      cleanup();
+      resolve(null);
+    }, timeoutMs);
+
+    window[cbName] = (data) => {
+      if (done) return;
+      done = true;
+      clearTimeout(timer);
+      cleanup();
+      const g = data && (data.group === 'popup' || data.group === 'control') ? data.group : null;
+      if (g) sessionStorage.setItem('assigned_group_v1', g);
+      resolve(g);
+    };
+
+    const sep = DEFAULT_WEBHOOK_URL.includes('?') ? '&' : '?';
+    script.src = `${DEFAULT_WEBHOOK_URL}${sep}action=assign&callback=${cbName}`;
+    script.onerror = () => {
+      if (done) return;
+      done = true;
+      clearTimeout(timer);
+      cleanup();
+      resolve(null);
+    };
+
+    document.head.appendChild(script);
+  });
+}
 
     const session = {
       urlGroupOverride: null,
@@ -629,7 +676,11 @@
       document.getElementById('btn-start-study').disabled = !e.target.checked;
     });
 
-    document.getElementById('btn-start-study').addEventListener('click', () => {
+    document.getElementById('btn-start-study').addEventListener('click', async () => {
+      const serverGroup = await requestGroupFromServer();
+if (serverGroup) {
+  session.urlGroupOverride = serverGroup;
+}
       session.group = session.urlGroupOverride || popNextGroupFromBlock();
       session.participantId = document.getElementById('participant-id-input').value.trim() || `P-${Date.now().toString().slice(-4)}`;
       session.draftReply = '';
