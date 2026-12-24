@@ -752,7 +752,7 @@
           await fetch(webhook, {
             method: 'POST',
             mode: 'no-cors',
-            headers: { 'Content-Type': 'application/json' },
+            headers: { 'Content-Type': 'text/plain;charset=utf-8'},
             body: JSON.stringify(record)
           });
           statusEl.textContent = 'Saved locally & sent to Google Sheet.';
